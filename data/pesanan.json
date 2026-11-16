@@ -1,0 +1,73 @@
+[
+    {
+        "kode": "PSN-0001",
+        "waktu": "2026-11-14 15:20",
+        "nama": "Pratiwi",
+        "whatsapp": "085746390018",
+        "produk": "Serabi <Notosuman>",
+        "harga": 30000,
+        "jumlah": 2,
+        "total": 60000,
+        "catatan": "Tidak ada"
+    },
+    {
+        "kode": "PSN-0002",
+        "waktu": "2026-11-14 15:32",
+        "nama": "Nabila",
+        "whatsapp": "085267891234",
+        "produk": "Batik Tulis Parang",
+        "harga": 350000,
+        "jumlah": 2,
+        "total": 700000,
+        "catatan": "Diantar"
+    },
+    {
+        "kode": "PSN-0003",
+        "waktu": "2026-11-14 15:46",
+        "nama": "Ryul",
+        "whatsapp": "085867890123",
+        "produk": "Wedang Uwuh Instan",
+        "harga": 18000,
+        "jumlah": 2,
+        "total": 36000,
+        "catatan": ""
+    },
+    {
+        "kode": "PSN-0004",
+        "waktu": "2026-11-16 11:38",
+        "nama": "Pratiwi Dwi Eriyani",
+        "whatsapp": "085812345679",
+        "alamat": "Dusun V, Kampung Baru, Mesuji Makmur, Kab OKI, Sumatera Selatan",
+        "produk": "Batik Tulis Parang",
+        "harga": 350000,
+        "jumlah": 2,
+        "total": 700000,
+        "catatan": "Tidak Ada"
+    },
+    {
+        "kode": "PSN-0005",
+        "waktu": "2026-11-16 12:39",
+        "nama": "Arbian",
+        "whatsapp": "081298765430",
+        "alamat": "Jawa Tengah",
+        "metode_pengambilan": "Ambil di toko",
+        "produk": "Kopi Robusta Lereng Lawu",
+        "harga": 45000,
+        "jumlah": 1,
+        "total": 45000,
+        "catatan": ""
+    },
+    {
+        "kode": "PSN-0006",
+        "waktu": "2026-11-16 12:40",
+        "nama": "Jaemin",
+        "whatsapp": "087965431299",
+        "alamat": "Korea Selatan",
+        "metode_pengambilan": "Kirim kurir",
+        "produk": "Wedang Uwuh Instan",
+        "harga": 18000,
+        "jumlah": 2,
+        "total": 36000,
+        "catatan": "Ditunggu"
+    }
+]

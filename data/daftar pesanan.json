@@ -1,0 +1,35 @@
+[
+    {
+        "kode": "PSN-0001",
+        "waktu": "2026-11-14 15:01",
+        "nama": "Siti",
+        "whatsapp": "081234568763",
+        "produk": "Keripik Tempe Original",
+        "harga": 15000,
+        "jumlah": 1,
+        "total": 15000,
+        "catatan": ""
+    },
+    {
+        "kode": "PSN-0002",
+        "waktu": "2026-11-14 15:01",
+        "nama": "Siti",
+        "whatsapp": "081234568763",
+        "produk": "Wedang Uwuh Instan",
+        "harga": 18000,
+        "jumlah": 1,
+        "total": 18000,
+        "catatan": ""
+    },
+    {
+        "kode": "PSN-0003",
+        "waktu": "2026-11-14 15:06",
+        "nama": "Siti",
+        "whatsapp": "081234568763",
+        "produk": "Wedang Uwuh Instan",
+        "harga": 18000,
+        "jumlah": 1,
+        "total": 18000,
+        "catatan": ""
+    }
+]
