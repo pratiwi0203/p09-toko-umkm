@@ -2,33 +2,22 @@
 declare(strict_types=1);
 
 require __DIR__ . "/data.php";
+require __DIR__ . "/koneksi.php";
 require __DIR__ . "/functions.php";
 
-// ---------- 1. Tangkap parameter GET dari URL ----------
-// Contoh URL: index.php?q=kopi&kategori=Minuman
+// ---------- 1. Tangkap parameter GET (sama seperti P9) ----------
 $kataKunci = trim((string) filter_input(INPUT_GET, "q"));
 $kategoriDipilih = (string) filter_input(INPUT_GET, "kategori");
-$urut = (string) filter_input(INPUT_GET, "urut");
 
-// ---------- 2. Validasi: kategori harus ada di daftar putih ----------
+// ---------- 2. Daftar kategori kini dibaca dari database ----------
+$daftarKategori = hitungProdukPerKategori($pdo);
+
 if (!in_array($kategoriDipilih, $daftarKategori, true)) {
     $kategoriDipilih = "Semua";
 }
-$daftarUrutan = ["termurah", "termahal"];
-if (!in_array($urut, $daftarUrutan, true)) {
-    $urut = "";
-}
 
-// ---------- 3. Olah data: filter kategori, lalu cari nama ----------
-$produkTampil = filterKategori($daftarProduk, $kategoriDipilih);
-$produkTampil = cariProduk($produkTampil, $kataKunci);
-
-if ($urut === "termurah") {
-    usort($produkTampil, fn(array $a, array $b): int => $a["harga"] <=> $b["harga"]);
-} elseif ($urut === "termahal") {
-    usort($produkTampil, fn(array $a, array $b): int => $b["harga"] <=> $a["harga"]);
-}
-
+// ---------- 3. Pencarian dan filter dikerjakan oleh SQL ----------
+$produkTampil = ambilProduk($pdo, $kataKunci, $kategoriDipilih);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -53,20 +42,19 @@ if ($urut === "termurah") {
     <form action="index.php" method="get" class="cari">
         <input type="search" name="q" placeholder="Cari produk..." value="<?= e($kataKunci) ?>">
         <select name="kategori">
+            <option value="Semua">Semua</option>
+            
             <?php foreach ($daftarKategori as $kategori): ?>
-                <option value="<?= e($kategori) ?>" <?= $kategori === $kategoriDipilih ? "selected" : "" ?>>
-                    <?= e($kategori) ?>
+                <option value="<?= e($kategori['nama']) ?>"
+                    <?= $kategoriDipilih === $kategori['nama'] ? 'selected' : '' ?>>
+                    <?= e($kategori['nama']) ?> (<?= e((string) $kategori['jumlah']) ?>)
                 </option>
             <?php endforeach; ?>
         </select>
         <select name="urut">
             <option value="">Urutkan harga</option>
-            <option value="termurah" <?= $urut === "termurah" ? "selected" : "" ?>>
-                Harga termurah
-            </option>
-            <option value="termahal" <?= $urut === "termahal" ? "selected" : "" ?>>
-                Harga termahal
-            </option>
+            <option value="termurah">Harga termurah</option>
+            <option value="termahal">Harga termahal</option>
         </select>
         <button type="submit">Cari</button>
     </form>

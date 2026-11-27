@@ -36,14 +36,6 @@ function hitungNilaiStok(array $produk): int
     return $total;
 }
 
-function filterKategori(array $produk, string $kategori): array
-{
-    if ($kategori === "Semua") {
-        return $produk;
-    }
-    return array_filter($produk, fn(array $p): bool => $p["kategori"] === $kategori);
-}
-
 // Wajib dipakai setiap kali mencetak data ke HTML (cegah XSS)
 function e(string $teks): string
 {
@@ -58,28 +50,6 @@ function labelPromo(int $harga): string
     }
 
     return "";
-}
-
-// HO-3: pencarian nama produk, tidak membedakan huruf besar/kecil
-function cariProduk(array $produk, string $kataKunci): array
-{
-    if ($kataKunci === "") {
-        return $produk;
-    }
-    return array_filter(
-        $produk,
-        fn(array $p): bool => stripos($p["nama"], $kataKunci) !== false
-        );
-}
-
-function cariProdukByKode(array $produk, string $kode): ?array
-{
-    foreach ($produk as $item) {
-        if ($item["kode"] === $kode) {
-            return $item;
-        }
-    }
-    return null;
 }
 
 // HO-4: validasi form pesanan
@@ -120,13 +90,6 @@ function validasiPesanan(array $input, array $daftarProduk): array
         $kesalahan["metode_pengambilan"] = "Pilih metode pengambilan yang tersedia.";
     }
 
-    // Produk: harus ada di katalog dan stoknya tidak habis
-    $produk = cariProdukByKode($daftarProduk, $input["kode_produk"]);
-    if ($produk === null) {
-        $kesalahan["kode_produk"] = "Pilih produk dari daftar.";
-    } elseif ($produk["stok"] === 0) {
-        $kesalahan["kode_produk"] = "Maaf, stok produk ini habis.";
-    }
 
     // Jumlah: bilangan bulat 1-20 dan tidak melebihi stok
     $jumlah = filter_var($input["jumlah"], FILTER_VALIDATE_INT, [
@@ -134,9 +97,7 @@ function validasiPesanan(array $input, array $daftarProduk): array
     ]);
     if ($jumlah === false) {
         $kesalahan["jumlah"] = "Jumlah harus angka 1-20.";
-    } elseif ($produk !== null && $jumlah > $produk["stok"]) {
-        $kesalahan["jumlah"] = "Jumlah melebihi stok (tersisa {$produk['stok']}).";
-    }
+    } 
 
     // Catatan: opsional, maksimal 200 karakter
     if (mb_strlen($input["catatan"]) > 200) {
@@ -166,4 +127,55 @@ function simpanPesanan(string $file, array $pesananBaru): void
 function buatKodePesanan(int $nomorUrut): string
 {
     return sprintf("PSN-%04d", $nomorUrut);
+}
+
+// HO-5: mengambil kategori dari database
+function ambilSemuaKategori(PDO $pdo): array
+{
+    $sql = "SELECT id, nama FROM kategori ORDER BY nama";
+    return $pdo->query($sql)->fetchAll();
+}
+
+// HO-5: mengambil produk dari database dengan pencarian dan filter kategori
+function ambilProduk(PDO $pdo, string $kataKunci = "", string $kategori = "Semua"): array
+{
+    $sql = "SELECT p.kode, p.nama, p.harga, p.stok, k.nama AS kategori
+            FROM produk AS p
+            JOIN kategori AS k ON k.id = p.id_kategori";
+
+    $kondisi = [];
+    $parameter = [];
+
+    if ($kataKunci !== "") {
+        $kondisi[] = "(p.nama LIKE :cari OR p.deskripsi LIKE :cari2)";
+        $parameter["cari"] = "%" . $kataKunci . "%";
+        $parameter["cari2"] = "%" . $kataKunci . "%";
+    }
+
+    if ($kategori !== "Semua") {
+        $kondisi[] = "k.nama = :kategori";
+        $parameter["kategori"] = $kategori;
+    }
+
+    if (count($kondisi) > 0) {
+        $sql .= " WHERE " . implode(" AND ", $kondisi);
+    }
+
+    $sql .= " ORDER BY p.harga ASC";    //kode yang diubah
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($parameter);
+    return $stmt->fetchAll();
+}
+
+// HO-5: menghitung jumlah produk per kategori
+function hitungProdukPerKategori(PDO $pdo): array
+{
+    $sql = "SELECT k.nama, COUNT(p.id) AS jumlah
+            FROM kategori AS k
+            LEFT JOIN produk AS p ON p.id_kategori = k.id
+            GROUP BY k.id, k.nama
+            ORDER BY k.nama";
+
+    return $pdo->query($sql)->fetchAll();
 }
