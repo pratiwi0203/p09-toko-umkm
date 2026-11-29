@@ -54,7 +54,7 @@ function labelPromo(int $harga): string
 
 // HO-4: validasi form pesanan
 // Mengembalikan array kesalahan: ["nama_kolom" => "pesan"]. Kosong = valid.
-function validasiPesanan(array $input, array $daftarProduk): array
+function validasiPesanan(array $input, ?array $produk): array
 {
     $kesalahan = [];
 
@@ -90,6 +90,12 @@ function validasiPesanan(array $input, array $daftarProduk): array
         $kesalahan["metode_pengambilan"] = "Pilih metode pengambilan yang tersedia.";
     }
 
+    // Validasi produk berdasarkan database
+    if ($produk === null) {
+        $kesalahan["kode_produk"] = "Pilih produk dari daftar.";
+    } elseif ($produk["stok"] === 0) {
+        $kesalahan["kode_produk"] = "Maaf, stok produk ini habis.";
+    }
 
     // Jumlah: bilangan bulat 1-20 dan tidak melebihi stok
     $jumlah = filter_var($input["jumlah"], FILTER_VALIDATE_INT, [
@@ -97,7 +103,9 @@ function validasiPesanan(array $input, array $daftarProduk): array
     ]);
     if ($jumlah === false) {
         $kesalahan["jumlah"] = "Jumlah harus angka 1-20.";
-    } 
+    } elseif ($produk !== null && $produk["stok"] > 0 && $jumlah > $produk["stok"]) {
+        $kesalahan["jumlah"] = "Jumlah melebihi stok (tersisa {$produk['stok']}).";
+    }
 
     // Catatan: opsional, maksimal 200 karakter
     if (mb_strlen($input["catatan"]) > 200) {
@@ -136,9 +144,14 @@ function ambilSemuaKategori(PDO $pdo): array
     return $pdo->query($sql)->fetchAll();
 }
 
-// HO-5: mengambil produk dari database dengan pencarian dan filter kategori
-function ambilProduk(PDO $pdo, string $kataKunci = "", string $kategori = "Semua"): array
-{
+// mengambil produk dari database dengan pencarian,
+// filter kategori, dan pengurutan
+function ambilProduk(
+    PDO $pdo,
+    string $kataKunci = "",
+    string $kategori = "Semua",
+    string $urut = "nama"
+): array {
     $sql = "SELECT p.kode, p.nama, p.harga, p.stok, k.nama AS kategori
             FROM produk AS p
             JOIN kategori AS k ON k.id = p.id_kategori";
@@ -161,7 +174,17 @@ function ambilProduk(PDO $pdo, string $kataKunci = "", string $kategori = "Semua
         $sql .= " WHERE " . implode(" AND ", $kondisi);
     }
 
-    $sql .= " ORDER BY p.harga ASC";    //kode yang diubah
+    // Daftar putih pengurutan katalog
+    $daftarUrut = [
+        "termurah" => "p.harga ASC",
+        "termahal" => "p.harga DESC",
+        "nama" => "p.nama ASC",
+    ];
+
+    // Jika pilihan tidak valid, gunakan urutan nama
+    $urutanSql = $daftarUrut[$urut] ?? $daftarUrut["nama"];
+
+    $sql .= " ORDER BY " . $urutanSql;
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($parameter);
@@ -178,4 +201,36 @@ function hitungProdukPerKategori(PDO $pdo): array
             ORDER BY k.nama";
 
     return $pdo->query($sql)->fetchAll();
+}
+
+// HO-6: mengambil satu produk berdasarkan kode
+function ambilProdukByKode(PDO $pdo, string $kode): ?array
+{
+    $sql = "SELECT p.id, p.kode, p.nama, p.harga, p.stok, p.deskripsi,
+               p.berat_gram, p.id_kategori, k.nama AS kategori
+        FROM produk AS p
+        JOIN kategori AS k ON k.id = p.id_kategori
+        WHERE p.kode = :kode";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(["kode" => $kode]);
+    $produk = $stmt->fetch();
+
+    return $produk === false ? null : $produk;
+}
+
+function ambilProdukSerupa(PDO $pdo, int $kategoriId, string $kodeProduk): array
+{
+    $sql = "SELECT * FROM produk
+            WHERE id_kategori = :kategori_id
+            AND kode != :kode
+            LIMIT 3";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        "kategori_id" => $kategoriId,
+        "kode" => $kodeProduk,
+    ]);
+
+    return $stmt->fetchAll();
 }

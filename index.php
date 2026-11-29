@@ -5,9 +5,17 @@ require __DIR__ . "/data.php";
 require __DIR__ . "/koneksi.php";
 require __DIR__ . "/functions.php";
 
-// ---------- 1. Tangkap parameter GET (sama seperti P9) ----------
+ // ---------- 1. Tangkap parameter GET ----------
 $kataKunci = trim((string) filter_input(INPUT_GET, "q"));
 $kategoriDipilih = (string) filter_input(INPUT_GET, "kategori");
+$urut = (string) filter_input(INPUT_GET, "urut");
+
+// Validasi pilihan pengurutan
+$daftarUrut = ["termurah", "termahal", "nama"];
+
+if (!in_array($urut, $daftarUrut, true)) {
+    $urut = "nama";
+}
 
 // ---------- 2. Daftar kategori kini dibaca dari database ----------
 $daftarKategori = hitungProdukPerKategori($pdo);
@@ -16,8 +24,9 @@ if (!in_array($kategoriDipilih, $daftarKategori, true)) {
     $kategoriDipilih = "Semua";
 }
 
-// ---------- 3. Pencarian dan filter dikerjakan oleh SQL ----------
-$produkTampil = ambilProduk($pdo, $kataKunci, $kategoriDipilih);
+// ---------- 3. Pencarian, filter, dan pengurutan dikerjakan oleh SQL ----------
+$produkTampil = ambilProduk($pdo, $kataKunci, $kategoriDipilih, $urut);
+
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -32,6 +41,7 @@ $produkTampil = ambilProduk($pdo, $kataKunci, $kategoriDipilih);
     <h1><?= e($namaToko) ?></h1>
     <nav class="menu">
         <a href="index.php" class="aktif">Katalog</a>
+        <a href="ringkasan.php">Ringkasan</a>
         <a href="pesan.php">Pesan</a>
         <a href="daftar-pesanan.php">Daftar Pesanan</a>
     </nav>
@@ -51,10 +61,18 @@ $produkTampil = ambilProduk($pdo, $kataKunci, $kategoriDipilih);
                 </option>
             <?php endforeach; ?>
         </select>
-        <select name="urut">
-            <option value="">Urutkan harga</option>
-            <option value="termurah">Harga termurah</option>
-            <option value="termahal">Harga termahal</option>
+       <select name="urut">
+            <option value="nama" <?= $urut === "nama" ? "selected" : "" ?>>
+                Nama produk (A-Z)
+            </option>
+
+            <option value="termurah" <?= $urut === "termurah" ? "selected" : "" ?>>
+                Harga termurah
+            </option>
+
+            <option value="termahal" <?= $urut === "termahal" ? "selected" : "" ?>>
+                Harga termahal
+            </option>
         </select>
         <button type="submit">Cari</button>
     </form>

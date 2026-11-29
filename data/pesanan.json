@@ -69,5 +69,44 @@
         "jumlah": 2,
         "total": 36000,
         "catatan": "Ditunggu"
+    },
+    {
+        "kode": "PSN-0007",
+        "waktu": "2026-11-28 21:41",
+        "nama": "Pratiwi",
+        "whatsapp": "085897645321",
+        "alamat": "Kota Solo, JL. Minta kepastian",
+        "metode_pengambilan": "Ambil di toko",
+        "produk": "Serabi <Notosuman>",
+        "harga": 30000,
+        "jumlah": 3,
+        "total": 90000,
+        "catatan": "-"
+    },
+    {
+        "kode": "PSN-0008",
+        "waktu": "2026-11-28 21:45",
+        "nama": "Laras",
+        "whatsapp": "0825678453123",
+        "alamat": "JL. Merapi. RT5 RW2",
+        "metode_pengambilan": "Ambil di toko",
+        "produk": "Keripik Tempe Original",
+        "harga": 15000,
+        "jumlah": 6,
+        "total": 90000,
+        "catatan": "-"
+    },
+    {
+        "kode": "PSN-0009",
+        "waktu": "2026-11-28 21:48",
+        "nama": "Siti",
+        "whatsapp": "085897645321",
+        "alamat": "kampung baru kp5 rt2",
+        "metode_pengambilan": "Ambil di toko",
+        "produk": "Batik Tulis Parang",
+        "harga": 350000,
+        "jumlah": 1,
+        "total": 350000,
+        "catatan": "-"
     }
 ]

@@ -32,6 +32,7 @@ $totalOmzet = array_sum(array_column($daftarPesanan, "total"));
     <h1><?= e($namaToko) ?></h1>
     <nav class="menu">
         <a href="index.php">Katalog</a>
+        <a href="ringkasan.php">Ringkasan</a>
         <a href="pesan.php">Pesan</a>
         <a href="daftar-pesanan.php" class="aktif">Daftar Pesanan</a>
     </nav>

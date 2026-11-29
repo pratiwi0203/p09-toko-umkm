@@ -217,3 +217,13 @@ button:hover {
 .detail .tombol {
     margin-right: 12px;
 }
+
+/* Kotak ringkasan kategori */
+.ringkasan-kategori {
+    padding: 24px;
+    margin: 0 auto 24px;
+    max-width: 750px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
