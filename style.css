@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
     margin: 0;
@@ -226,4 +225,73 @@ button:hover {
     border-radius: 12px;
     overflow-x: auto;
     box-sizing: border-box;
+}
+
+/* ---------- P11: header bersama, area admin, form produk ---------- */
+.kepala h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.baris-judul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.alert--peringatan {
+    background-color: #fdf0dd;
+    border: 1px solid #d9822b;
+}
+
+.isian-ganda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.isian-ganda .isian {
+    min-width: 0;
+}
+
+.isian-ganda input {
+    width: 100%;
+}
+
+.tombol--kecil {
+    padding: 4px 12px;
+    font-size: 0.9rem;
+}
+
+.tombol--sekunder {
+    background-color: #ffffff;
+    color: #26265a;
+    border: 1px solid #b9b9d6;
+    margin-left: 8px;
+}
+
+/* ---------- Lihat Katalog---------- */
+.tautan-katalog {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.tautan-katalog a {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #26265a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tautan-katalog a:hover {
+    background-color: #d9822b;
+    color: #ffffff;
 }

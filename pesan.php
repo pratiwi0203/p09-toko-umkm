@@ -1,11 +1,9 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . "/data.php";
-require __DIR__ . "/koneksi.php";
-require __DIR__ . "/functions.php";
+require __DIR__ . "/includes/init.php";
 
-// Daftar produk untuk dropdown kini dibaca dari database (P10)
+// Daftar produk untuk dropdown (P10)
 $daftarProduk = ambilProduk($pdo);
 
 // ---------- 1. Nilai awal form ----------
@@ -38,37 +36,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $produk = ambilProdukByKode($pdo, $input["kode_produk"]);
     $kesalahan = validasiPesanan($input, $produk);
 
-    // 2c. (ditambahkan di HO-5)
-    // 2c. Lolos validasi: simpan, lalu REDIRECT (pola Post/Redirect/Get)
+    // 2c. Lolos validasi: INSERT ke database + kurangi stok, lalu PRG
     if (count($kesalahan) === 0) {
-        $jumlah = (int) $input["jumlah"];
-        $kode = buatKodePesanan(count(bacaPesanan(FILE_PESANAN)) + 1);
-
-        simpanPesanan(FILE_PESANAN, [
-            "kode" => $kode,
-            "waktu" => date("Y-m-d H:i"),
-            "nama" => $input["nama"],
-            "whatsapp" => $input["whatsapp"],
-            "alamat" => $input["alamat"],
-            "metode_pengambilan" => $input["metode_pengambilan"],
-            "produk" => $produk["nama"],
-            "harga" => $produk["harga"],
-            "jumlah" => $jumlah,
-            "total" => $produk["harga"] * $jumlah,
-            "catatan" => $input["catatan"],
-    ]);
-
-    header("Location: pesan.php?status=berhasil&kode=" . urlencode($kode), true, 303);
-    exit;
+        try {
+            $kode = simpanPesanan($pdo, $produk, $input);
+            header("Location: pesan.php?status=berhasil&kode=" . urlencode($kode), true, 303);
+            exit;
+        } catch (RuntimeException $e) {
+            // Stok habis duluan karena pembeli lain (antara validasi dan simpan)
+            $kesalahan["jumlah"] = "Maaf, stok baru saja berubah. Silakan periksa lagi.";
+        }
     }
 }
 
 // ---------- 3. Setelah redirect: baca status dari URL (GET) ----------
 $status = filter_input(INPUT_GET, "status");
 $kodeBaru = filter_input(INPUT_GET, "kode", FILTER_VALIDATE_REGEXP, [
-    "options" => ["regexp" => "/^PSN-[0-9]{4}$/"],
+    "options" => ["regexp" => "/^PSN-[0-9A-F]{4,6}$/"],
 ]);
 $berhasil = ($status === "berhasil" && is_string($kodeBaru));
+
+// ---------- 4. Tampilan ----------
+$judulHalaman = "Pesan";
+$menuAktif = "pesan";
+require __DIR__ . "/includes/header.php";
 
 ?>
 <!DOCTYPE html>
@@ -80,15 +71,6 @@ $berhasil = ($status === "berhasil" && is_string($kodeBaru));
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="kepala">
-    <h1><?= e($namaToko) ?></h1>
-    <nav class="menu">
-        <a href="index.php">Katalog</a>
-        <a href="ringkasan.php">Ringkasan</a>
-        <a href="pesan.php" class="aktif">Pesan</a>
-        <a href="daftar-pesanan.php">Daftar Pesanan</a>
-    </nav>
-</header>
 
 <main class="wadah sempit">
     <h2>Form Pemesanan</h2>
@@ -200,8 +182,4 @@ $berhasil = ($status === "berhasil" && is_string($kodeBaru));
     </form>
 </main>
 
-<footer class="kaki">
-    <p>&copy; <?= date("Y") ?> Pemrograman Web · Informatika TSU</p>
-</footer>
-</body>
-</html>
+<?php require __DIR__ . "/includes/footer.php"; ?>
