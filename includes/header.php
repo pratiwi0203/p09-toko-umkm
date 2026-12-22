@@ -10,14 +10,21 @@
 
 $akar = $akar ?? "";
 $menuAktif = $menuAktif ?? "";
+$adminAktif = adminLogin();
 
 $daftarMenu = [
     "katalog" => ["Katalog", "index.php"],
     "pesan" => ["Pesan", "pesan.php"],
-    "produk" => ["Admin: Produk", "admin/index.php"],
-    "kategori" => ["Admin: Kategori", "admin/kategori.php"],
-    "pesanan" => ["Admin: Pesanan", "admin/pesanan.php"],
 ];
+
+if ($adminAktif !== null) {
+    $daftarMenu["produk"] = ["Admin: Produk", "admin/index.php"];
+    $daftarMenu["kategori"] = ["Admin: Kategori", "admin/kategori.php"];
+    $daftarMenu["pesanan"] = ["Admin: Pesanan", "admin/pesanan.php"];
+    $daftarMenu["ganti-password"] = ["Ganti Password", "admin/ganti-password.php"];
+} else {
+    $daftarMenu["login"] = ["Login Admin", "admin/login.php"];
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -36,5 +43,14 @@ $daftarMenu = [
                 <?= e($label) ?>
             </a>
         <?php endforeach; ?>
+
+        <?php if ($adminAktif !== null): ?>
+            <form action="<?= $akar ?>admin/logout.php" method="post" class="form-keluar">
+                <span class="pengguna"><?= e($adminAktif["nama"]) ?></span>
+                <button type="submit" class="tombol--kecil tombol--sekunder">
+                    Keluar
+                </button>
+            </form>
+        <?php endif; ?>
     </nav>
 </header>

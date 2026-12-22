@@ -2,6 +2,8 @@
 declare(strict_types=1);
 require __DIR__ . "/../includes/init.php";
 
+wajibLogin();
+
 // 1. Tangkap id dari URL: produk-edit.php?id=3
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 $produk = is_int($id) ? ambilProdukById($pdo, $id) : null;
@@ -46,7 +48,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (count($kesalahan) === 0) {
         ubahProduk($pdo, $id, $input); // UPDATE
-        header("Location: index.php?status=diubah&kode=" . urlencode($input["kode"]), true, 303);
+        setFlash("sukses", "Produk {$input['kode']} berhasil diperbarui.");
+
+        header("Location: index.php", true, 303);
         exit;
     }
 }

@@ -1,0 +1,104 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f4f3fa;
+    color: #292744;
+}
+
+.wadah {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.form-box {
+    background: white;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+button {
+    background: #29245f;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #403a83;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    table-layout: fixed;
+}
+
+th {
+    background: #29245f;
+    color: white;
+    text-align: left;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+th:first-child,
+td:first-child {
+    width: 48%;
+}
+
+.has il {
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.has il {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    th, td {
+        padding: 7px;
+        font-size: 11px;
+    }
+}

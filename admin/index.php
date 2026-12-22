@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 require __DIR__ . "/../includes/init.php";
 
+wajibLogin();
+
 // Proses penambahan stok
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
@@ -20,17 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 $daftarProduk = ambilProduk($pdo);
 
-// ---------- Pesan setelah redirect (PRG) dari halaman tambah/edit ----------
-$status = (string) filter_input(INPUT_GET, "status");
-$kodeProduk = filter_input(INPUT_GET, "kode", FILTER_VALIDATE_REGEXP, [
-    "options" => ["regexp" => "/^[A-Z][A-Z0-9]{1,9}$/"],
-]);
-
-$pesanSukses = "";
-if (is_string($kodeProduk)) {
-    $pesanSukses = pesanStatusProduk($status, $kodeProduk);
-}
-
 $judulHalaman = "Admin: Produk";
 $menuAktif = "produk";
 $akar = "../";
@@ -43,13 +34,7 @@ require __DIR__ . "/../includes/header.php";
         <a class="tombol" href="produk-tambah.php">+ Tambah Produk</a>
     </div>
 
-    <?php if ($pesanSukses !== "" && is_string($kodeProduk)): ?>
-        <p class="alert alert--sukses"><?= e(sprintf($pesanSukses, $kodeProduk)) ?></p>
-    <?php endif; ?>
-
-    <p class="alert alert--peringatan">
-        Halaman admin belum dilindungi login. Login ditambahkan di Pertemuan 12.
-    </p>
+   <?php require __DIR__ . "/../includes/flash.php"; ?>
 
     <table class="tabel">
         <thead>
@@ -71,7 +56,15 @@ require __DIR__ . "/../includes/header.php";
                     <td><?= formatRupiah($produk["harga"]) ?></td>
                     <td><?= $produk["stok"] ?></td>
                     <td>
-                        <a class="tombol tombol--kecil" href="produk-edit.php?id=<?= $produk["id"] ?>">Edit</a>
+                        <a class="tombol tombol--kecil"
+                        href="produk-edit.php?id=<?= $produk["id"] ?>">
+                            Edit
+                        </a>
+
+                        <a class="tombol tombol--kecil tombol--bahaya"
+                        href="produk-hapus.php?id=<?= $produk["id"] ?>">
+                            Hapus
+                        </a>
 
                         <form method="post" action="index.php" style="display: inline;">
                             <input type="hidden" name="id" value="<?= $produk["id"] ?>">

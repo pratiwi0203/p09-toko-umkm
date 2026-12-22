@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . "/../includes/init.php";
+wajibLogin();
 
 // Proses perubahan status pesanan
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

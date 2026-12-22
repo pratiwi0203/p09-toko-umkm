@@ -43,6 +43,12 @@ require __DIR__ . "/../includes/header.php";
         </div>
     <?php endif; ?>
 
+    <?php if (($_GET["status"] ?? "") === "dihapus"): ?>
+        <div class="alert alert--sukses">
+            Kategori berhasil dihapus.
+        </div>
+    <?php endif; ?>
+
     <?php if ($kesalahan !== ""): ?>
         <div class="alert alert--gagal">
             <?= e($kesalahan) ?>
@@ -77,6 +83,7 @@ require __DIR__ . "/../includes/header.php";
                 <tr>
                     <th>No.</th>
                     <th>Nama Kategori</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -84,6 +91,14 @@ require __DIR__ . "/../includes/header.php";
                     <tr>
                         <td><?= $nomor + 1 ?></td>
                         <td><?= e($kategori["nama"]) ?></td>
+                        <td>
+                            <a
+                                href="kategori-hapus.php?id=<?= (int) $kategori['id'] ?>"
+                                class="tombol tombol--kecil"
+                            >
+                                Hapus
+                            </a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

@@ -295,3 +295,100 @@ button:hover {
     background-color: #d9822b;
     color: #ffffff;
 }
+
+/* P12: login, logout, hapus */
+.wadah.sangat-sempit {
+    max-width: 400px;
+}
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.form-keluar {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pengguna {
+    color: #6b6b8a;
+    font-size: 0.9rem;
+}
+.centang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.tombol--bahaya {
+    background-color: #c0392b;
+}
+.tombol--bahaya:hover {
+    background-color: #922b21;
+}
+.konfirmasi {
+    margin-bottom: 16px;
+}
+.aksi-hapus {
+    display: flex;
+    gap: 8px;
+}
+.aksi-hapus .tombol--sekunder,
+.form-keluar .tombol--sekunder {
+    margin-left: 0;
+}
+.tabel code {
+    word-break: break-all;
+}
+
+.tombol-kembali {
+    display: inline-block;
+    padding: 8px 18px;
+    margin-top: 12px;
+    background-color: #26265a;
+    color: #ffffff;
+    border: 1px solid #26265a;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.tombol-kembali:hover {
+    background-color: #d9822b;
+    border-color: #d9822b;
+    color: #26265a;
+}
+
+.tombol-kembali:active {
+    background-color: #d9822b;
+    border-color: #d9822b;
+}
+
+/* Form Ganti Password */
+.form-ganti-password {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-ganti-password label {
+    display: block;
+    margin-top: 10px;
+}
+
+.form-ganti-password input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-ganti-password button {
+    margin-top: 15px;
+    align-self: flex-start;
+}
+
+.form-ganti-password .tombol-kembali {
+    align-self: flex-start;
+    margin-top: 5px;
+}
